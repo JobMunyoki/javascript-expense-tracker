@@ -100,56 +100,21 @@
                         </option>
 
                         <!-- Expense Categories -->
-                        <option value="Food">
-                            Food
-                        </option>
-
-                        <option value="Transport">
-                            Transport
-                        </option>
-
-                        <option value="Shopping">
-                            Shopping
-                        </option>
-
-                        <option value="Bills">
-                            Bills
-                        </option>
-
-                        <option value="Rent">
-                            Rent
-                        </option>
-
-                        <option value="Health">
-                            Health
-                        </option>
-
-                        <option value="Education">
-                            Education
-                        </option>
-
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Rent">Rent</option>
+                        <option value="Health">Health</option>
+                        <option value="Education">Education</option>
 
                         <!-- Income Categories -->
-                        <option value="Salary">
-                            Salary
-                        </option>
+                        <option value="Salary">Salary</option>
+                        <option value="Freelance">Freelance</option>
+                        <option value="Business">Business</option>
+                        <option value="Investment">Investment</option>
 
-                        <option value="Freelance">
-                            Freelance
-                        </option>
-
-                        <option value="Business">
-                            Business
-                        </option>
-
-                        <option value="Investment">
-                            Investment
-                        </option>
-
-
-                        <option value="Other">
-                            Other
-                        </option>
+                        <option value="Other">Other</option>
 
                     </select>
 
@@ -188,58 +153,99 @@
             <div class="summary">
 
                 <div>
-
                     <h3>Balance</h3>
-
-                    <p id="balance">
-                        0
-                    </p>
-
+                    <p id="balance">0</p>
                 </div>
 
-
                 <div>
-
                     <h3>Total Income</h3>
-
-                    <p id="total-income">
-                        0
-                    </p>
-
+                    <p id="total-income">0</p>
                 </div>
 
-
                 <div>
-
                     <h3>Total Expenses</h3>
-
-                    <p id="total-expenses">
-                        0
-                    </p>
-
+                    <p id="total-expenses">0</p>
                 </div>
 
-
                 <div>
-
                     <h3>Transactions</h3>
-
-                    <p id="transaction-count">
-                        0
-                    </p>
-
+                    <p id="transaction-count">0</p>
                 </div>
 
             </div>
 
         </section>
 
+        <!-- Monthly Financial Analytics -->
+<section class="analytics-section">
+
+    <h2>Monthly Financial Analytics</h2>
+
+    <div class="form-group">
+
+        <label for="analytics-month">
+            Select Month
+        </label>
+
+        <input
+            type="month"
+            id="analytics-month"
+        >
+
+    </div>
+
+        <!-- PDF Report Button -->
+    <div class="report-actions">
+        <button type="button" id="download-pdf">
+            📄 Download Monthly PDF Report
+        </button>
+    </div>
+
+    <!-- Monthly Summary -->
+    <div class="analytics-summary">
+
+        <div class="analytics-card">
+            <h3>Monthly Income</h3>
+            <p id="monthly-income">0.00</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Monthly Expenses</h3>
+            <p id="monthly-expenses">0.00</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Monthly Balance</h3>
+            <p id="monthly-balance">0.00</p>
+        </div>
+
+    </div>
+
+    <!-- Income vs Expenses -->
+    <div class="analytics-card">
+
+        <h3>Income vs Expenses</h3>
+
+        <div id="monthly-chart"></div>
+
+    </div>
+
+    <!-- Category Breakdown -->
+    <div class="analytics-card">
+
+        <h3>Expenses by Category</h3>
+
+        <div id="category-breakdown"></div>
+
+    </div>
+
+</section>
+
 
         <!-- Search, Filter and Sort -->
         <section class="controls-section">
 
             <div class="controls">
-
 
                 <!-- Search -->
                 <div class="form-group">
@@ -257,6 +263,32 @@
                 </div>
 
 
+                <!-- Transaction Type Filter -->
+                <div class="form-group">
+
+                    <label for="filter-type">
+                        Filter by Type
+                    </label>
+
+                    <select id="filter-type">
+
+                        <option value="All">
+                            All Transactions
+                        </option>
+
+                        <option value="income">
+                            Income
+                        </option>
+
+                        <option value="expense">
+                            Expenses
+                        </option>
+
+                    </select>
+
+                </div>
+
+
                 <!-- Category Filter -->
                 <div class="form-group">
 
@@ -270,53 +302,18 @@
                             All Categories
                         </option>
 
-                        <option value="Food">
-                            Food
-                        </option>
-
-                        <option value="Transport">
-                            Transport
-                        </option>
-
-                        <option value="Shopping">
-                            Shopping
-                        </option>
-
-                        <option value="Bills">
-                            Bills
-                        </option>
-
-                        <option value="Rent">
-                            Rent
-                        </option>
-
-                        <option value="Health">
-                            Health
-                        </option>
-
-                        <option value="Education">
-                            Education
-                        </option>
-
-                        <option value="Salary">
-                            Salary
-                        </option>
-
-                        <option value="Freelance">
-                            Freelance
-                        </option>
-
-                        <option value="Business">
-                            Business
-                        </option>
-
-                        <option value="Investment">
-                            Investment
-                        </option>
-
-                        <option value="Other">
-                            Other
-                        </option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Rent">Rent</option>
+                        <option value="Health">Health</option>
+                        <option value="Education">Education</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Freelance">Freelance</option>
+                        <option value="Business">Business</option>
+                        <option value="Investment">Investment</option>
+                        <option value="Other">Other</option>
 
                     </select>
 
@@ -369,7 +366,9 @@
     </div>
 
 
-    <script src="js/app.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="js/app.js"></script>
 
 </body>
 
