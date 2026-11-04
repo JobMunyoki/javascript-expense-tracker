@@ -787,6 +787,8 @@ function refreshApp() {
 
     updateMonthlyAnalytics();
 
+    refreshBudgetManagement();
+
 }
 
 
@@ -1437,6 +1439,728 @@ if (downloadPdfButton) {
     );
 
 }
+
+// ========================================
+// 20. MONTHLY BUDGET MANAGEMENT
+// ========================================
+
+
+// Load saved budgets
+
+let budgets = {};
+
+try {
+
+    const savedBudgets = JSON.parse(
+        localStorage.getItem("budgets") || "{}"
+    );
+
+    if (
+        savedBudgets &&
+        typeof savedBudgets === "object" &&
+        !Array.isArray(savedBudgets)
+    ) {
+        budgets = savedBudgets;
+    }
+
+} catch (error) {
+
+    console.error("Error loading budgets:", error);
+
+}
+
+
+// Budget DOM elements
+
+const budgetMonthInput = document.getElementById("budget-month");
+
+const overallBudgetForm = document.getElementById("overall-budget-form");
+
+const overallBudgetAmountInput = document.getElementById(
+    "overall-budget-amount"
+);
+
+const categoryBudgetForm = document.getElementById("category-budget-form");
+
+const budgetCategoryInput = document.getElementById("budget-category");
+
+const categoryBudgetAmountInput = document.getElementById(
+    "category-budget-amount"
+);
+
+const budgetOverview = document.getElementById("budget-overview");
+
+const categoryBudgetList = document.getElementById(
+    "category-budget-list"
+);
+
+
+// Save budgets
+
+function saveBudgets() {
+
+    localStorage.setItem(
+        "budgets",
+        JSON.stringify(budgets)
+    );
+
+}
+
+
+// Get or create monthly budget record
+
+function getBudgetRecord(month) {
+
+    if (
+        !budgets[month] ||
+        typeof budgets[month] !== "object" ||
+        Array.isArray(budgets[month])
+    ) {
+
+        budgets[month] = {};
+
+    }
+
+    if (
+        !budgets[month].categories ||
+        typeof budgets[month].categories !== "object" ||
+        Array.isArray(budgets[month].categories)
+    ) {
+
+        budgets[month].categories = {};
+
+    }
+
+    return budgets[month];
+
+}
+
+
+// Format currency
+
+function formatBudgetMoney(amount) {
+
+    return "KSh " + Number(amount || 0).toLocaleString(
+        "en-KE",
+        {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    );
+
+}
+
+
+// Calculate budget status
+
+function getBudgetStatus(spent, budget) {
+
+    if (spent > budget) {
+        return "exceeded";
+    }
+
+    if (spent >= budget * 0.8) {
+        return "warning";
+    }
+
+    return "good";
+
+}
+
+
+// Generate budget feedback
+
+function getBudgetFeedback(spent, budget) {
+
+    const status = getBudgetStatus(spent, budget);
+
+    const percentage = (spent / budget) * 100;
+
+    const remaining = Math.max(budget - spent, 0);
+
+    let message = "";
+
+    if (status === "exceeded") {
+
+        message =
+            "Budget exceeded by " +
+            formatBudgetMoney(spent - budget) +
+            ".";
+
+    } else if (status === "warning") {
+
+        message =
+            "Warning: You have used " +
+            percentage.toFixed(0) +
+            "% of your budget. " +
+            formatBudgetMoney(remaining) +
+            " remaining.";
+
+    } else {
+
+        message =
+            "You are within budget. " +
+            formatBudgetMoney(remaining) +
+            " remaining.";
+
+    }
+
+    return {
+        status: status,
+        message: message
+    };
+
+}
+
+
+// Create progress bar
+
+function createBudgetProgressBar(spent, budget, status) {
+
+    const track = document.createElement("div");
+
+    track.className = "budget-progress-track";
+
+    const fill = document.createElement("div");
+
+    fill.className = "budget-progress-fill " + status;
+
+    const percentage = budget > 0
+        ? (spent / budget) * 100
+        : 0;
+
+    fill.style.width = Math.min(percentage, 100) + "%";
+
+    track.appendChild(fill);
+
+    return track;
+
+}
+
+
+// Create status message
+
+function createBudgetStatus(message, status) {
+
+    const element = document.createElement("div");
+
+    element.className = "budget-status " + status;
+
+    element.textContent = message;
+
+    return element;
+
+}
+
+
+// ========================================
+// UPDATE BUDGET DASHBOARD
+// ========================================
+
+function refreshBudgetManagement() {
+
+    if (
+        !budgetMonthInput ||
+        !budgetOverview ||
+        !categoryBudgetList
+    ) {
+        return;
+    }
+
+
+    const selectedMonth =
+        budgetMonthInput.value || getCurrentMonth();
+
+
+    const monthBudget = getBudgetRecord(selectedMonth);
+
+
+    // Get expenses for selected month
+
+    const monthlyExpenses = transactions.filter(function(transaction) {
+
+        return (
+            transaction.type === "expense" &&
+            String(transaction.date || "").startsWith(selectedMonth)
+        );
+
+    });
+
+
+    // Calculate total monthly spending
+
+    const totalSpent = monthlyExpenses.reduce(
+        function(total, transaction) {
+
+            return total + Number(transaction.amount || 0);
+
+        },
+        0
+    );
+
+
+    // Get overall budget
+
+    const overallBudget = Number(monthBudget.overall) || 0;
+
+
+    // Clear previous display
+
+    budgetOverview.innerHTML = "";
+
+    budgetOverview.className = "budget-overview";
+
+
+    // ========================================
+    // OVERALL MONTHLY BUDGET
+    // ========================================
+
+    if (overallBudget <= 0) {
+
+        const message = document.createElement("p");
+
+        message.className = "budget-empty";
+
+        message.textContent =
+            "No overall monthly budget has been set. " +
+            "Enter your budget above to start tracking.";
+
+        budgetOverview.appendChild(message);
+
+    } else {
+
+        const card = document.createElement("div");
+
+        card.className = "budget-overview-card";
+
+
+        const heading = document.createElement("div");
+
+        heading.className = "budget-progress-heading";
+
+
+        const title = document.createElement("strong");
+
+        title.textContent = "Overall Monthly Budget";
+
+
+        const figures = document.createElement("span");
+
+        figures.textContent =
+            formatBudgetMoney(totalSpent) +
+            " / " +
+            formatBudgetMoney(overallBudget);
+
+
+        heading.appendChild(title);
+
+        heading.appendChild(figures);
+
+
+        const feedback = getBudgetFeedback(
+            totalSpent,
+            overallBudget
+        );
+
+
+        card.appendChild(heading);
+
+        card.appendChild(
+            createBudgetProgressBar(
+                totalSpent,
+                overallBudget,
+                feedback.status
+            )
+        );
+
+
+        const percentage = (totalSpent / overallBudget) * 100;
+
+        const percentageText = document.createElement("p");
+
+        percentageText.textContent =
+            "Budget used: " + percentage.toFixed(1) + "%";
+
+
+        card.appendChild(percentageText);
+
+        card.appendChild(
+            createBudgetStatus(
+                feedback.message,
+                feedback.status
+            )
+        );
+
+
+        budgetOverview.appendChild(card);
+
+    }
+
+
+    // ========================================
+    // CATEGORY BUDGET TRACKING
+    // ========================================
+
+    categoryBudgetList.innerHTML = "";
+
+
+    // Include categories with budgets and categories with spending
+
+    const categorySet = new Set(
+
+        Object.keys(monthBudget.categories).filter(function(category) {
+
+            return Number(monthBudget.categories[category]) > 0;
+
+        })
+
+    );
+
+
+    monthlyExpenses.forEach(function(transaction) {
+
+        categorySet.add(
+            String(transaction.category || "Other")
+        );
+
+    });
+
+
+    const categories = Array.from(categorySet).sort();
+
+
+    if (categories.length === 0) {
+
+        const message = document.createElement("p");
+
+        message.className = "budget-empty";
+
+        message.textContent =
+            "No category budgets or expenses recorded for this month.";
+
+        categoryBudgetList.appendChild(message);
+
+        return;
+
+    }
+
+
+    categories.forEach(function(category) {
+
+
+        // Get category budget
+
+        const categoryBudget =
+            Number(monthBudget.categories[category]) || 0;
+
+
+        // Calculate category spending
+
+        const categorySpent = monthlyExpenses
+
+            .filter(function(transaction) {
+
+                return transaction.category === category;
+
+            })
+
+            .reduce(function(total, transaction) {
+
+                return total + Number(transaction.amount || 0);
+
+            }, 0);
+
+
+        // Create category item
+
+        const item = document.createElement("div");
+
+        item.className = "budget-category-item";
+
+
+        // Category heading
+
+        const heading = document.createElement("div");
+
+        heading.className = "budget-category-heading";
+
+
+        const categoryName = document.createElement("strong");
+
+        categoryName.textContent = category;
+
+
+        const amountText = document.createElement("span");
+
+
+        if (categoryBudget > 0) {
+
+            amountText.textContent =
+                formatBudgetMoney(categorySpent) +
+                " / " +
+                formatBudgetMoney(categoryBudget);
+
+        } else {
+
+            amountText.textContent =
+                formatBudgetMoney(categorySpent) +
+                " spent";
+
+        }
+
+
+        heading.appendChild(categoryName);
+
+        heading.appendChild(amountText);
+
+        item.appendChild(heading);
+
+
+        // Display progress or missing budget message
+
+        if (categoryBudget > 0) {
+
+            const feedback = getBudgetFeedback(
+                categorySpent,
+                categoryBudget
+            );
+
+
+            const percentage = document.createElement("p");
+
+            percentage.textContent =
+                "Budget used: " +
+                ((categorySpent / categoryBudget) * 100).toFixed(1) +
+                "%";
+
+
+            item.appendChild(
+
+                createBudgetProgressBar(
+                    categorySpent,
+                    categoryBudget,
+                    feedback.status
+                )
+
+            );
+
+
+            item.appendChild(percentage);
+
+
+            item.appendChild(
+
+                createBudgetStatus(
+                    feedback.message,
+                    feedback.status
+                )
+
+            );
+
+        } else {
+
+            const message = document.createElement("p");
+
+            message.className = "budget-muted";
+
+            message.textContent =
+                "No budget set for this category. " +
+                "Use the form above to add one.";
+
+            item.appendChild(message);
+
+        }
+
+
+        categoryBudgetList.appendChild(item);
+
+    });
+
+}
+
+
+// ========================================
+// LOAD BUDGET FORM VALUES
+// ========================================
+
+function loadBudgetFormValues() {
+
+    if (!budgetMonthInput) {
+        return;
+    }
+
+    const month = budgetMonthInput.value || getCurrentMonth();
+
+    const monthBudget = getBudgetRecord(month);
+
+
+    if (overallBudgetAmountInput) {
+
+        overallBudgetAmountInput.value =
+            Number(monthBudget.overall) > 0
+                ? monthBudget.overall
+                : "";
+
+    }
+
+
+    if (budgetCategoryInput && categoryBudgetAmountInput) {
+
+        const selectedCategory = budgetCategoryInput.value;
+
+        const savedAmount =
+            Number(monthBudget.categories[selectedCategory]) || 0;
+
+        categoryBudgetAmountInput.value =
+            savedAmount > 0 ? savedAmount : "";
+
+    }
+
+}
+
+
+// ========================================
+// SET DEFAULT BUDGET MONTH
+// ========================================
+
+if (budgetMonthInput) {
+
+    budgetMonthInput.value = getCurrentMonth();
+
+}
+
+
+// ========================================
+// SAVE OVERALL MONTHLY BUDGET
+// ========================================
+
+if (overallBudgetForm) {
+
+    overallBudgetForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+
+        const amount = Number(overallBudgetAmountInput.value);
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+
+            alert("Please enter a valid monthly budget.");
+
+            return;
+
+        }
+
+
+        const month =
+            budgetMonthInput.value || getCurrentMonth();
+
+
+        const monthBudget = getBudgetRecord(month);
+
+
+        monthBudget.overall = amount;
+
+
+        saveBudgets();
+
+        refreshBudgetManagement();
+
+
+        alert("Monthly budget saved successfully!");
+
+    });
+
+}
+
+
+// ========================================
+// SAVE CATEGORY BUDGET
+// ========================================
+
+if (categoryBudgetForm) {
+
+    categoryBudgetForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+
+        const category = budgetCategoryInput.value;
+
+        const amount = Number(categoryBudgetAmountInput.value);
+
+
+        if (category === "") {
+
+            alert("Please select a category.");
+
+            return;
+
+        }
+
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+
+            alert("Please enter a valid category budget.");
+
+            return;
+
+        }
+
+
+        const month =
+            budgetMonthInput.value || getCurrentMonth();
+
+
+        const monthBudget = getBudgetRecord(month);
+
+
+        monthBudget.categories[category] = amount;
+
+
+        saveBudgets();
+
+        refreshBudgetManagement();
+
+
+        alert("Category budget saved successfully!");
+
+    });
+
+}
+
+
+// ========================================
+// BUDGET MONTH AND CATEGORY EVENTS
+// ========================================
+
+if (budgetMonthInput) {
+
+    budgetMonthInput.addEventListener("change", function() {
+
+        loadBudgetFormValues();
+
+        refreshBudgetManagement();
+
+    });
+
+}
+
+
+if (budgetCategoryInput) {
+
+    budgetCategoryInput.addEventListener("change", function() {
+
+        loadBudgetFormValues();
+
+    });
+
+}
+
+
+// Load existing budget values
+
+loadBudgetFormValues();
 
 
 refreshApp();

@@ -249,3 +249,158 @@ button:hover {
 #download-pdf:hover {
     background: #1d4ed8;
 }
+
+/* ========================================
+   MONTHLY BUDGET MANAGEMENT
+======================================== */
+
+.budget-section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.budget-section h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.budget-forms {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.budget-form {
+    background: #f8fafc;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.budget-form h3 {
+    margin-top: 0;
+}
+
+.budget-form button {
+    width: 100%;
+    background: #1e4067;
+    color: white;
+    padding: 12px;
+    margin-top: 8px;
+}
+
+.budget-form button:hover {
+    background: #16324f;
+}
+
+.budget-overview {
+    margin-top: 25px;
+}
+
+.budget-overview-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.budget-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.budget-progress-track {
+    width: 100%;
+    height: 14px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.budget-progress-fill {
+    height: 100%;
+    width: 0;
+    background: #16a34a;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.budget-progress-fill.warning {
+    background: #f59e0b;
+}
+
+.budget-progress-fill.exceeded {
+    background: #dc2626;
+}
+
+.budget-status {
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.budget-status.good {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.budget-status.warning {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.budget-status.exceeded {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.budget-category-section {
+    margin-top: 25px;
+}
+
+.budget-category-item {
+    padding: 18px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.budget-category-item:last-child {
+    border-bottom: none;
+}
+
+.budget-category-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.budget-muted {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.budget-empty {
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 8px;
+    color: #64748b;
+}
+
+@media (max-width: 700px) {
+    .budget-forms {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-section {
+        padding: 18px;
+    }
+}
