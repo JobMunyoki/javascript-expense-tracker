@@ -1,0 +1,34 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Local backup and experimental copies
+js/*backup*.js
+js/*before-*.js
+js/* copy.js
+
+# Backup and experimental copies (all folders)
+**/*backup*.js
+**/*before-*.js
+**/* copy.js

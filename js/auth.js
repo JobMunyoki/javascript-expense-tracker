@@ -1,0 +1,229 @@
+
+/*
+ * Ledgerly Authentication
+ * Controls sign-in, registration and sign-out.
+ *
+ * The authentication screen remains visible while the
+ * workspace and dashboard are being initialized.
+ * It disappears only after dashboard activation succeeds.
+ */
+
+document.addEventListener("DOMContentLoaded", async function () {
+    "use strict";
+
+    const supabase = window.ledgerlySupabase;
+
+    const authScreen = document.getElementById("auth-screen");
+    const authStatus = document.getElementById("auth-status");
+
+    const signInForm = document.getElementById("auth-signin-form");
+    const signUpForm = document.getElementById("auth-signup-form");
+
+    const authCard = document.querySelector(".auth-card");
+    const appShell = document.querySelector(".app-shell");
+
+    let authenticationAnnounced = false;
+
+    function showStatus(message) {
+        if (authStatus) {
+            authStatus.textContent = message;
+        }
+    }
+
+    function showAuthenticationScreen() {
+        if (!authScreen) return;
+
+        authScreen.hidden = false;
+        authScreen.style.display = "";
+        authScreen.style.position = "";
+        authScreen.style.inset = "";
+        authScreen.style.zIndex = "";
+    }
+
+    function hideAuthenticationScreen() {
+        if (!authScreen) return;
+
+        authScreen.hidden = true;
+        authScreen.style.display = "";
+        authScreen.style.position = "";
+        authScreen.style.inset = "";
+        authScreen.style.zIndex = "";
+    }
+
+    function keepDashboardHidden() {
+        if (appShell) {
+            appShell.hidden = true;
+            appShell.style.display = "none";
+        }
+    }
+
+    // Start in the signed-out presentation until the session is checked.
+    keepDashboardHidden();
+    showAuthenticationScreen();
+
+    if (!supabase) {
+        showStatus(
+            "Supabase connection unavailable. Check your configuration."
+        );
+        return;
+    }
+
+    if (!signInForm || !signUpForm || !authCard) {
+        showStatus("The Ledgerly authentication form could not be found.");
+        return;
+    }
+
+    // Create the sign-out button.
+    const signOutButton = document.createElement("button");
+    signOutButton.type = "button";
+    signOutButton.textContent = "Sign out";
+    signOutButton.hidden = true;
+
+    authCard.appendChild(signOutButton);
+
+    function showAuthenticatedUser(email) {
+        authCard.classList.add("authenticated");
+
+        showStatus(
+            "Authentication successful: " + email +
+            ". Preparing your secure Ledgerly workspace..."
+        );
+
+        signInForm.hidden = true;
+        signUpForm.hidden = true;
+        signOutButton.hidden = false;
+
+        showAuthenticationScreen();
+
+        // Announce authentication only once until sign-out.
+        if (!authenticationAnnounced) {
+            authenticationAnnounced = true;
+
+            window.dispatchEvent(
+                new CustomEvent("ledgerly:authenticated")
+            );
+        }
+    }
+
+    function showAuthenticationForms() {
+        authCard.classList.remove("authenticated");
+
+        signInForm.hidden = false;
+        signUpForm.hidden = false;
+        signOutButton.hidden = true;
+
+        showAuthenticationScreen();
+    }
+
+    // Hide the authentication panel only after bootstrap confirms
+    // that the dashboard has been activated successfully.
+    window.addEventListener("ledgerly:dashboard-ready", function () {
+        hideAuthenticationScreen();
+    });
+
+    // Restore an existing Supabase session.
+    try {
+        const { data, error } = await supabase.auth.getSession();
+
+        if (error) throw error;
+
+        if (data.session && data.session.user) {
+            showAuthenticatedUser(data.session.user.email);
+        } else {
+            showAuthenticationForms();
+        }
+
+    } catch (error) {
+        showAuthenticationForms();
+        showStatus("Unable to check your session: " + error.message);
+    }
+
+    // Sign in.
+    signInForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        showStatus("Signing in...");
+
+        const email = document.getElementById("auth-login-email").value;
+        const password = document.getElementById("auth-login-password").value;
+
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email,
+            password
+        });
+
+        if (error) {
+            showStatus("Sign-in failed: " + error.message);
+            return;
+        }
+
+        if (data.user) {
+            showAuthenticatedUser(data.user.email);
+        }
+    });
+
+    // Register a new account.
+    signUpForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        showStatus("Creating your account...");
+
+        const email = document.getElementById("auth-signup-email").value;
+        const password = document.getElementById("auth-signup-password").value;
+
+        const { data, error } = await supabase.auth.signUp({
+            email,
+            password,
+            options: {
+                emailRedirectTo: window.location.origin + "/index.html"
+            }
+        });
+
+        if (error) {
+            showStatus("Registration failed: " + error.message);
+            return;
+        }
+
+        if (data.session && data.user) {
+            showAuthenticatedUser(data.user.email);
+        } else {
+            showStatus(
+                "Account created. Please check your email to confirm registration."
+            );
+        }
+    });
+
+    // Sign out.
+    signOutButton.addEventListener("click", async function () {
+        showStatus("Signing out...");
+
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+            showStatus("Sign-out failed: " + error.message);
+            return;
+        }
+
+        authenticationAnnounced = false;
+
+        if (window.LedgerlyWorkspace) {
+            window.LedgerlyWorkspace.clear();
+        }
+
+        if (window.LedgerlyDataStore) {
+            window.LedgerlyDataStore.clearWorkspaceContext();
+        }
+
+        keepDashboardHidden();
+
+        signInForm.reset();
+        signUpForm.reset();
+
+        showAuthenticationForms();
+        showStatus("You have signed out successfully.");
+
+        window.dispatchEvent(
+            new CustomEvent("ledgerly:signed-out")
+        );
+    });
+});

@@ -87,3 +87,32 @@ Version 2 will introduce additional functionality and will be developed collabor
 
 Scotlan Bettes
 
+LEDGERLY — TRANSACTION FILTER UPDATE
+
+Files:
+
+- index.html
+- css/style.css
+- js/app.js
+
+Installation:
+
+1. Make a backup of your current project folder.
+2. In your existing expense-tracker project, replace index.html.
+3. Replace css/style.css.
+4. Replace js/app.js.
+5. Keep the same folder structure.
+6. Refresh the browser with Ctrl + Shift + R.
+
+New transaction features:
+
+- Filter transactions by From date and To date.
+- Keep using the existing search, type, category, and sorting controls.
+- See filtered income, filtered expenses, and matching transaction count.
+- Clear all transaction filters with one button.
+- A warning appears if the From date is later than the To date.
+
+Your existing localStorage keys and data structures are preserved:
+transactions, budgets, savingsGoals.
+
+Before replacing files, use the app's Backup & Restore section to download a JSON backup.

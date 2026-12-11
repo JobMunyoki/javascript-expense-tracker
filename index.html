@@ -1,472 +1,702 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Expense Tracker V2</title>
-
+    <meta name="theme-color" content="#14213d">
+    <meta name="description" content="A personal finance dashboard for tracking income, expenses, budgets, savings goals and yearly financial reports.">
+    <title>Expense Tracker V3 | Personal Finance</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="./manifest.json">
 </head>
-
 <body>
 
-    <div class="container">
+<div id="auth-screen" class="auth-screen" hidden>
+    <div class="auth-card">
+        <h1>Ledgerly</h1>
+        <p>Sign in or create your personal finance account.</p>
 
-        <h1>💰 Expense Tracker V2</h1>
+        <p id="auth-status" role="status" aria-live="polite"></p>
 
+        <h2>Sign in</h2>
+        <form id="auth-signin-form">
+            <label for="auth-login-email">Email address</label>
+            <input id="auth-login-email" type="email" required>
 
-        <!-- Add Transaction Form -->
-        <section class="form-section">
+            <label for="auth-login-password">Password</label>
+            <input id="auth-login-password" type="password" required>
 
-            <h2>Add Transaction</h2>
-
-            <form id="expense-form">
-
-                <!-- Transaction Type -->
-                <div class="form-group">
-
-                    <label for="transaction-type">
-                        Transaction Type
-                    </label>
-
-                    <select id="transaction-type" required>
-
-                        <option value="">
-                            Select type
-                        </option>
-
-                        <option value="expense">
-                            Expense
-                        </option>
-
-                        <option value="income">
-                            Income
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <!-- Description -->
-                <div class="form-group">
-
-                    <label for="description">
-                        Description
-                    </label>
-
-                    <input
-                        type="text"
-                        id="description"
-                        placeholder="e.g. Lunch or Salary"
-                        required
-                    >
-
-                </div>
-
-
-                <!-- Amount -->
-                <div class="form-group">
-
-                    <label for="amount">
-                        Amount
-                    </label>
-
-                    <input
-                        type="number"
-                        id="amount"
-                        placeholder="e.g. 500"
-                        min="0.01"
-                        step="0.01"
-                        required
-                    >
-
-                </div>
-
-
-                <!-- Category -->
-                <div class="form-group">
-
-                    <label for="category">
-                        Category
-                    </label>
-
-                    <select id="category" required>
-
-                        <option value="">
-                            Select category
-                        </option>
-
-                        <!-- Expense Categories -->
-                        <option value="Food">Food</option>
-                        <option value="Transport">Transport</option>
-                        <option value="Shopping">Shopping</option>
-                        <option value="Bills">Bills</option>
-                        <option value="Rent">Rent</option>
-                        <option value="Health">Health</option>
-                        <option value="Education">Education</option>
-
-                        <!-- Income Categories -->
-                        <option value="Salary">Salary</option>
-                        <option value="Freelance">Freelance</option>
-                        <option value="Business">Business</option>
-                        <option value="Investment">Investment</option>
-
-                        <option value="Other">Other</option>
-
-                    </select>
-
-                </div>
-
-
-                <!-- Date -->
-                <div class="form-group">
-
-                    <label for="date">
-                        Date
-                    </label>
-
-                    <input
-                        type="date"
-                        id="date"
-                        required
-                    >
-
-                </div>
-
-
-                <!-- Submit Button -->
-                <button type="submit">
-                    Add Transaction
-                </button>
-
-            </form>
-
-        </section>
-
-
-        <!-- Financial Summary -->
-        <section class="summary-section">
-
-            <div class="summary">
-
-                <div>
-                    <h3>Balance</h3>
-                    <p id="balance">0</p>
-                </div>
-
-                <div>
-                    <h3>Total Income</h3>
-                    <p id="total-income">0</p>
-                </div>
-
-                <div>
-                    <h3>Total Expenses</h3>
-                    <p id="total-expenses">0</p>
-                </div>
-
-                <div>
-                    <h3>Transactions</h3>
-                    <p id="transaction-count">0</p>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- Monthly Financial Analytics -->
-<section class="analytics-section">
-
-    <h2>Monthly Financial Analytics</h2>
-
-    <div class="form-group">
-
-        <label for="analytics-month">
-            Select Month
-        </label>
-
-        <input
-            type="month"
-            id="analytics-month"
-        >
-
-    </div>
-
-        <!-- PDF Report Button -->
-    <div class="report-actions">
-        <button type="button" id="download-pdf">
-            📄 Download Monthly PDF Report
-        </button>
-    </div>
-
-    <!-- Monthly Summary -->
-    <div class="analytics-summary">
-
-        <div class="analytics-card">
-            <h3>Monthly Income</h3>
-            <p id="monthly-income">0.00</p>
-        </div>
-
-        <div class="analytics-card">
-            <h3>Monthly Expenses</h3>
-            <p id="monthly-expenses">0.00</p>
-        </div>
-
-        <div class="analytics-card">
-            <h3>Monthly Balance</h3>
-            <p id="monthly-balance">0.00</p>
-        </div>
-
-    </div>
-
-    <!-- Income vs Expenses -->
-    <div class="analytics-card">
-
-        <h3>Income vs Expenses</h3>
-
-        <div id="monthly-chart"></div>
-
-    </div>
-
-    <!-- Category Breakdown -->
-    <div class="analytics-card">
-
-        <h3>Expenses by Category</h3>
-
-        <div id="category-breakdown"></div>
-
-    </div>
-
-</section>
-
-<!-- MONTHLY BUDGET MANAGEMENT -->
-<section class="budget-section">
-
-    <h2>Monthly Budget Management</h2>
-
-    <!-- Budget Month -->
-    <div class="form-group">
-        <label for="budget-month">Select Budget Month</label>
-        <input type="month" id="budget-month">
-    </div>
-
-    <!-- Budget Setup Forms -->
-    <div class="budget-forms">
-
-        <!-- Overall Budget -->
-        <form id="overall-budget-form" class="budget-form">
-
-            <h3>Overall Monthly Budget</h3>
-
-            <div class="form-group">
-                <label for="overall-budget-amount">
-                    Monthly Budget (KSh)
-                </label>
-
-                <input
-                    type="number"
-                    id="overall-budget-amount"
-                    min="0.01"
-                    step="0.01"
-                    placeholder="e.g. 30000"
-                    required
-                >
-            </div>
-
-            <button type="submit">Save Monthly Budget</button>
-
+            <button type="submit">Sign in</button>
         </form>
 
+        <hr>
 
-        <!-- Category Budget -->
-        <form id="category-budget-form" class="budget-form">
+        <h2>Create an account</h2>
+        <form id="auth-signup-form">
+            <label for="auth-signup-email">Email address</label>
+            <input id="auth-signup-email" type="email" required>
 
-            <h3>Category Budget</h3>
+            <label for="auth-signup-password">Password</label>
+            <input id="auth-signup-password"
+                   type="password"
+                   minlength="8"
+                   required>
 
-            <div class="form-group">
-                <label for="budget-category">Select Category</label>
-
-                <select id="budget-category" required>
-                    <option value="">Select category</option>
-                    <option value="Food">Food</option>
-                    <option value="Transport">Transport</option>
-                    <option value="Shopping">Shopping</option>
-                    <option value="Bills">Bills</option>
-                    <option value="Rent">Rent</option>
-                    <option value="Health">Health</option>
-                    <option value="Education">Education</option>
-                    <option value="Other">Other</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="category-budget-amount">
-                    Category Budget (KSh)
-                </label>
-
-                <input
-                    type="number"
-                    id="category-budget-amount"
-                    min="0.01"
-                    step="0.01"
-                    placeholder="e.g. 5000"
-                    required
-                >
-            </div>
-
-            <button type="submit">Save Category Budget</button>
-
+            <button type="submit">Create account</button>
         </form>
-
     </div>
+</div>
 
+<div class="app-shell" hidden>
+    <aside class="sidebar">
+        <a class="brand" href="#dashboard" aria-label="Expense Tracker home">
+            <span class="brand-mark">L</span>
+            <span class="brand-copy"><strong>Ledgerly</strong><small>PERSONAL FINANCE</small></span>
+        </a>
 
-    <!-- Overall Budget Progress -->
-    <div id="budget-overview"></div>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="sidebar-nav" aria-label="Main navigation">
+            <a class="nav-link active" href="#dashboard"><span class="nav-icon">▦</span><span>Overview</span></a>
+            <a class="nav-link" href="#add-transaction"><span class="nav-icon">＋</span><span>Add transaction</span></a>
+            <a class="nav-link" href="#transactions"><span class="nav-icon">⇄</span><span>Transactions</span></a>
+            <a class="nav-link" href="#analytics"><span class="nav-icon">▥</span><span>Analytics</span></a>
+            <a class="nav-link" href="#monthly-comparison"><span class="nav-icon">⇄</span><span>Month comparison</span></a>
+            <a class="nav-link" href="#yearly-reports"><span class="nav-icon">▤</span><span>Yearly reports</span></a>
+            <a class="nav-link" href="#budgets"><span class="nav-icon">◷</span><span>Budgets</span></a>
+            <a class="nav-link" href="#categories"><span class="nav-icon">▦</span><span>Categories</span></a>
+            <a class="nav-link" href="#savings"><span class="nav-icon">◎</span><span>Savings goals</span></a>
+        </nav>
 
+        <div class="sidebar-label tools-label">TOOLS</div>
+        <nav class="sidebar-nav" aria-label="Tools">
+            <a class="nav-link" href="#backup"><span class="nav-icon">⇩</span><span>Backup &amp; restore</span></a>
+        </nav>
 
-    <!-- Category Budget Progress -->
-    <div class="budget-category-section">
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-note">
+            <span class="note-icon">✦</span>
+            <strong>Build better money habits</strong>
+            <p>Small steps today make a stronger financial future.</p>
+        </div>
+        <div class="sidebar-profile">
+            <div class="profile-avatar">ME</div>
+            <div><strong>My workspace</strong><small>Personal account</small></div>
+            <span class="profile-menu">•••</span>
+        </div>
+    </aside>
 
-        <h3>Category Budget Tracking</h3>
-
-        <div id="category-budget-list"></div>
-
-    </div>
-
-</section>
-
-
-        <!-- Search, Filter and Sort -->
-        <section class="controls-section">
-
-            <div class="controls">
-
-                <!-- Search -->
-                <div class="form-group">
-
-                    <label for="search-expense">
-                        Search Transactions
-                    </label>
-
-                    <input
-                        type="text"
-                        id="search-expense"
-                        placeholder="e.g. Lunch or Salary"
-                    >
-
-                </div>
-
-
-                <!-- Transaction Type Filter -->
-                <div class="form-group">
-
-                    <label for="filter-type">
-                        Filter by Type
-                    </label>
-
-                    <select id="filter-type">
-
-                        <option value="All">
-                            All Transactions
-                        </option>
-
-                        <option value="income">
-                            Income
-                        </option>
-
-                        <option value="expense">
-                            Expenses
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <!-- Category Filter -->
-                <div class="form-group">
-
-                    <label for="filter-category">
-                        Filter by Category
-                    </label>
-
-                    <select id="filter-category">
-
-                        <option value="All">
-                            All Categories
-                        </option>
-
-                        <option value="Food">Food</option>
-                        <option value="Transport">Transport</option>
-                        <option value="Shopping">Shopping</option>
-                        <option value="Bills">Bills</option>
-                        <option value="Rent">Rent</option>
-                        <option value="Health">Health</option>
-                        <option value="Education">Education</option>
-                        <option value="Salary">Salary</option>
-                        <option value="Freelance">Freelance</option>
-                        <option value="Business">Business</option>
-                        <option value="Investment">Investment</option>
-                        <option value="Other">Other</option>
-
-                    </select>
-
-                </div>
-
-
-                <!-- Sort -->
-                <div class="form-group">
-
-                    <label for="sort-expenses">
-                        Sort By
-                    </label>
-
-                    <select id="sort-expenses">
-
-                        <option value="newest">
-                            Newest First
-                        </option>
-
-                        <option value="oldest">
-                            Oldest First
-                        </option>
-
-                        <option value="highest">
-                            Highest Amount
-                        </option>
-
-                        <option value="lowest">
-                            Lowest Amount
-                        </option>
-
-                    </select>
-
-                </div>
-
+    <div class="app-main">
+        <header class="topbar">
+            <div class="topbar-left">
+                <span class="breadcrumb-muted">Workspace</span>
+                <span class="breadcrumb-separator">/</span>
+                <strong>Finance overview</strong>
             </div>
+            <div class="topbar-right">
+                <span class="currency-pill"><span class="status-dot"></span> Currency: KES</span>
+                <div class="topbar-avatar">ME</div>
+            </div>
+        </header>
 
-        </section>
+        <main class="container">
+            <section class="page-intro" id="dashboard">
+                <div>
+                    <p class="eyebrow">PERSONAL FINANCE DASHBOARD</p>
+                    <h1>Your money, <span>made clearer.</span></h1>
+                    <p class="page-subtitle">Track your cash flow, stay on top of budgets and make progress towards your goals.</p>
+                </div>
+                <a class="primary-link" href="#add-transaction"><span>＋</span> Add transaction</a>
+            </section>
 
+            <section class="summary-section dashboard-panel" aria-labelledby="overview-title">
+                <div class="section-heading">
+                    <div><p class="section-kicker">AT A GLANCE</p><h2 id="overview-title">Financial overview</h2></div>
+                    <span class="section-meta">All-time summary</span>
+                </div>
+                <div class="summary">
+                    <div class="summary-card balance-summary">
+                        <div class="summary-card-top"><span class="summary-icon">◈</span><span class="summary-tag">NET POSITION</span></div>
+                        <h3>Available balance</h3>
+                        <p id="balance">0</p>
+                    </div>
+                    <div class="summary-card income-summary">
+                        <div class="summary-card-top"><span class="summary-icon">↗</span><span class="summary-tag">MONEY IN</span></div>
+                        <h3>Total income</h3>
+                        <p id="total-income">0</p>
+                    </div>
+                    <div class="summary-card expense-summary">
+                        <div class="summary-card-top"><span class="summary-icon">↘</span><span class="summary-tag">MONEY OUT</span></div>
+                        <h3>Total expenses</h3>
+                        <p id="total-expenses">0</p>
+                    </div>
+                    <div class="summary-card count-summary">
+                        <div class="summary-card-top"><span class="summary-icon">▤</span><span class="summary-tag">ACTIVITY</span></div>
+                        <h3>Transactions</h3>
+                        <p id="transaction-count">0</p>
+                    </div>
+                </div>
+            </section>
 
-        <!-- Transaction List -->
-        <section class="expenses-section">
+            <section class="budget-alerts-dashboard app-panel" id="budget-alerts-dashboard" aria-labelledby="budget-alerts-title" aria-live="polite">
+                <div class="section-heading budget-alerts-heading">
+                    <div>
+                        <p class="section-kicker">STAY ON TRACK</p>
+                        <h2 id="budget-alerts-title">Budget alerts</h2>
+                        <p class="section-description" id="budget-alerts-period">Alerts for the current month.</p>
+                    </div>
+                    <span class="budget-alert-count" id="budget-alerts-count">No alerts</span>
+                </div>
+                <div class="budget-alerts-list" id="budget-alerts-list"></div>
+            </section>
 
-            <h2>Transactions</h2>
+            <section class="form-section app-panel" id="add-transaction">
+                <div class="section-heading">
+                    <div><p class="section-kicker">RECORD ACTIVITY</p><h2>Add a transaction</h2><p class="section-description">Capture money coming in or going out.</p></div>
+                    <span class="panel-icon">＋</span>
+                </div>
+                <form id="expense-form" class="transaction-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="transaction-type">Transaction type</label>
+                            <select id="transaction-type" required>
+                                <option value="">Select type</option>
+                                <option value="expense">Expense</option>
+                                <option value="income">Income</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <input type="text" id="description" placeholder="e.g. Groceries or Salary" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="amount">Amount (KSh)</label>
+                            <input type="number" id="amount" placeholder="e.g. 2,500" min="0.01" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="">Select transaction type first</option>
+                            </select>
+                        </div>
+                        <div class="form-group date-field">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                    </div>
+                    <div class="form-submit-row"><span class="form-hint">Your records are saved in this browser.</span><button class="btn btn-primary" type="submit">＋ Add transaction</button></div>
+                </form>
+            </section>
 
-            <div id="expense-list"></div>
+            <section class="analytics-section app-panel" id="analytics">
+                <div class="section-heading section-heading-wrap">
+                    <div><p class="section-kicker">YOUR CASH FLOW</p><h2>Monthly analytics</h2><p class="section-description">Understand how your income and spending change over time.</p></div>
+                    <div class="analytics-actions"><div class="month-picker"><label for="analytics-month">Reporting month</label><input type="month" id="analytics-month"></div><button type="button" id="download-pdf" class="btn btn-outline">⇩ Download PDF</button></div>
+                </div>
+                <div class="analytics-summary">
+                    <div class="analytics-card monthly-income-card"><span class="mini-label">MONTHLY INCOME</span><h3>Income</h3><p id="monthly-income">0.00</p></div>
+                    <div class="analytics-card monthly-expense-card"><span class="mini-label">MONTHLY EXPENSES</span><h3>Expenses</h3><p id="monthly-expenses">0.00</p></div>
+                    <div class="analytics-card monthly-balance-card"><span class="mini-label">MONTHLY NET</span><h3>Net balance</h3><p id="monthly-balance">0.00</p></div>
+                </div>
+                <div class="analytics-charts">
+                    <div class="analytics-card chart-card"><div class="subsection-heading"><div><h3>Income vs expenses</h3><p>Monthly cash flow comparison</p></div><span class="chart-mark">↗</span></div><div id="monthly-chart"></div></div>
+                    <div class="analytics-card chart-card"><div class="subsection-heading"><div><h3>Spending by category</h3><p>Where your money goes</p></div><span class="chart-mark">◌</span></div><div id="category-breakdown"></div></div>
+                </div>
 
-        </section>
+                <section class="monthly-comparison-panel" id="monthly-comparison" aria-labelledby="monthly-comparison-title">
+                    <div class="comparison-heading-row">
+                        <div>
+                            <p class="section-kicker">MONTH-TO-MONTH REVIEW</p>
+                            <h2 id="monthly-comparison-title">Monthly spending comparison</h2>
+                            <p class="section-description">Compare income, expenses and net balance across any two months.</p>
+                        </div>
+                        <div class="comparison-month-controls">
+                            <div class="month-picker">
+                                <label for="compare-month-a">Month A</label>
+                                <input type="month" id="compare-month-a">
+                            </div>
+                            <span class="comparison-vs" aria-hidden="true">VS</span>
+                            <div class="month-picker">
+                                <label for="compare-month-b">Month B</label>
+                                <input type="month" id="compare-month-b">
+                            </div>
+                        </div>
+                    </div>
 
+                    <p id="monthly-comparison-message" class="comparison-message" role="status" aria-live="polite"></p>
+                    <div id="monthly-comparison-insight" class="comparison-insight" aria-live="polite"></div>
+
+                    <div class="comparison-table-card">
+                        <div class="subsection-heading">
+                            <div><h3>Financial summary</h3><p>Month B compared with Month A</p></div>
+                        </div>
+                        <div class="comparison-table-wrap">
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Metric</th>
+                                        <th scope="col" id="compare-month-a-label">Month A</th>
+                                        <th scope="col" id="compare-month-b-label">Month B</th>
+                                        <th scope="col">Change (B − A)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="monthly-comparison-summary"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="comparison-table-card category-comparison-card">
+                        <div class="subsection-heading">
+                            <div><h3>Spending by category</h3><p>See which categories changed between the selected months.</p></div>
+                        </div>
+                        <div class="comparison-table-wrap">
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Category</th>
+                                        <th scope="col" id="compare-category-month-a-label">Month A</th>
+                                        <th scope="col" id="compare-category-month-b-label">Month B</th>
+                                        <th scope="col">Change (B − A)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="monthly-comparison-categories"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <section class="yearly-reports-section app-panel" id="yearly-reports" aria-labelledby="yearly-reports-title">
+                <div class="section-heading section-heading-wrap yearly-report-heading">
+                    <div>
+                        <p class="section-kicker">ANNUAL PERFORMANCE</p>
+                        <h2 id="yearly-reports-title">Yearly financial reports</h2>
+                        <p class="section-description">Review your annual cash flow, monthly trends and spending categories.</p>
+                    </div>
+                    <div class="yearly-report-controls">
+                        <div class="month-picker">
+                            <label for="yearly-report-year">Report year</label>
+                            <select id="yearly-report-year" aria-label="Select report year"></select>
+                        </div>
+                        <div class="month-picker">
+                            <label for="yearly-compare-year">Compare with</label>
+                            <select id="yearly-compare-year" aria-label="Select comparison year"></select>
+                        </div>
+                        <button type="button" id="download-yearly-pdf" class="btn btn-outline">⇩ Download annual PDF</button>
+                    </div>
+                </div>
+
+                <p id="yearly-report-message" class="yearly-report-message" role="status" aria-live="polite"></p>
+
+                <div class="analytics-summary yearly-summary">
+                    <div class="analytics-card monthly-income-card">
+                        <span class="mini-label">ANNUAL INCOME</span>
+                        <h3>Total income</h3>
+                        <p id="yearly-income">KSh 0.00</p>
+                    </div>
+                    <div class="analytics-card monthly-expense-card">
+                        <span class="mini-label">ANNUAL EXPENSES</span>
+                        <h3>Total expenses</h3>
+                        <p id="yearly-expenses">KSh 0.00</p>
+                    </div>
+                    <div class="analytics-card monthly-balance-card">
+                        <span class="mini-label">ANNUAL NET</span>
+                        <h3>Net balance</h3>
+                        <p id="yearly-net">KSh 0.00</p>
+                    </div>
+                    <div class="analytics-card yearly-count-card">
+                        <span class="mini-label">ANNUAL ACTIVITY</span>
+                        <h3>Transactions</h3>
+                        <p id="yearly-count">0</p>
+                    </div>
+                </div>
+
+                <div id="yearly-report-insight" class="comparison-insight" aria-live="polite"></div>
+
+                <div class="yearly-report-card">
+                    <div class="subsection-heading">
+                        <div>
+                            <h3>Year-to-year financial summary</h3>
+                            <p>Compare income, expenses and net balance between the selected years.</p>
+                        </div>
+                    </div>
+                    <div class="comparison-table-wrap">
+                        <table class="comparison-table yearly-report-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Metric</th>
+                                    <th scope="col" id="yearly-report-year-heading">Report year</th>
+                                    <th scope="col" id="yearly-compare-year-heading">Comparison year</th>
+                                    <th scope="col">Change</th>
+                                </tr>
+                            </thead>
+                            <tbody id="yearly-comparison-summary"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="yearly-report-card">
+                    <div class="subsection-heading">
+                        <div>
+                            <h3>Monthly breakdown</h3>
+                            <p>Income, expenses and net balance for each month of the report year.</p>
+                        </div>
+                    </div>
+                    <div class="comparison-table-wrap">
+                        <table class="comparison-table yearly-report-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Month</th>
+                                    <th scope="col">Income</th>
+                                    <th scope="col">Expenses</th>
+                                    <th scope="col">Net balance</th>
+                                    <th scope="col">Transactions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="yearly-monthly-breakdown"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="yearly-report-card">
+                    <div class="subsection-heading">
+                        <div>
+                            <h3>Spending by category</h3>
+                            <p>See how your annual expenses are distributed across categories.</p>
+                        </div>
+                    </div>
+                    <div class="comparison-table-wrap">
+                        <table class="comparison-table yearly-report-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Total spent</th>
+                                    <th scope="col">Share of expenses</th>
+                                </tr>
+                            </thead>
+                            <tbody id="yearly-category-breakdown"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="yearly-report-card">
+                    <div class="subsection-heading">
+                        <div>
+                            <h3>Category comparison</h3>
+                            <p>Compare spending in each category across the two selected years.</p>
+                        </div>
+                    </div>
+                    <div class="comparison-table-wrap">
+                        <table class="comparison-table yearly-report-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Category</th>
+                                    <th scope="col" id="yearly-category-report-heading">Report year</th>
+                                    <th scope="col" id="yearly-category-compare-heading">Comparison year</th>
+                                    <th scope="col">Change</th>
+                                </tr>
+                            </thead>
+                            <tbody id="yearly-category-comparison"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="budget-section app-panel" id="budgets">
+                <div class="section-heading section-heading-wrap">
+                    <div><p class="section-kicker">PLAN AHEAD</p><h2>Budget management</h2><p class="section-description">Set monthly limits and monitor your spending.</p></div>
+                    <div class="month-picker"><label for="budget-month">Budget month</label><input type="month" id="budget-month"></div>
+                </div>
+                <div class="budget-forms">
+                    <form id="overall-budget-form" class="budget-form">
+                        <div class="form-card-icon blue-icon">◫</div><h3>Overall monthly budget</h3><p class="form-card-copy">Set the maximum amount you want to spend this month.</p>
+                        <div class="form-group"><label for="overall-budget-amount">Monthly budget (KSh)</label><input type="number" id="overall-budget-amount" min="0.01" step="0.01" placeholder="e.g. 30,000" required></div>
+                        <button class="btn btn-primary" type="submit">Save monthly budget</button>
+                    </form>
+                    <form id="category-budget-form" class="budget-form">
+                        <div class="form-card-icon purple-icon">▦</div><h3>Category budget</h3><p class="form-card-copy">Give individual spending categories their own limits.</p>
+                        <div class="form-group"><label for="budget-category">Select category</label><select id="budget-category" required><option value="">Select expense category</option></select></div>
+                        <div class="form-group"><label for="category-budget-amount">Category budget (KSh)</label><input type="number" id="category-budget-amount" min="0.01" step="0.01" placeholder="e.g. 5,000" required></div>
+                        <button class="btn btn-secondary" type="submit">Save category budget</button>
+                    </form>
+                </div>
+                <div id="budget-alerts-overview" class="budget-alerts-inline" aria-live="polite"></div>
+                <div id="budget-overview" class="budget-overview-wrap"></div>
+                <div class="budget-category-section"><div class="subsection-heading"><div><h3>Category budget tracking</h3><p>Progress against each category limit</p></div></div><div id="category-budget-list"></div></div>
+            </section>
+
+            <section class="categories-section app-panel" id="categories">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-kicker">MAKE LEDGERLY YOURS</p>
+                        <h2>Category management</h2>
+                        <p class="section-description">Create and organize the income and expense categories you use.</p>
+                    </div>
+                    <span class="panel-icon category-panel-icon">▦</span>
+                </div>
+
+                <div class="category-management-layout">
+                    <form id="category-form" class="category-form-card">
+                        <div class="subsection-heading">
+                            <div><h3 id="category-form-heading">Add a category</h3><p>Create a category for income, expenses or both.</p></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="category-name">Category name</label>
+                            <input type="text" id="category-name" maxlength="40" placeholder="e.g. Internet, Side Hustle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="category-type">Category applies to</label>
+                            <select id="category-type" required>
+                                <option value="expense">Expenses</option>
+                                <option value="income">Income</option>
+                                <option value="both">Income and expenses</option>
+                            </select>
+                        </div>
+                        <div class="category-style-fields">
+                            <div class="form-group">
+                                <label for="category-icon">Icon (emoji)</label>
+                                <input type="text" id="category-icon" maxlength="8" value="📁" placeholder="e.g. 🏠">
+                            </div>
+                            <div class="form-group">
+                                <label for="category-color">Category colour</label>
+                                <input type="color" id="category-color" value="#64748b">
+                            </div>
+                        </div>
+                        <div class="category-form-actions">
+                            <button type="submit" id="save-category" class="btn btn-primary">＋ Add category</button>
+                            <button type="button" id="cancel-category-edit" class="btn btn-outline" hidden>Cancel edit</button>
+                        </div>
+                        <p id="category-management-status" class="category-management-status" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <div class="category-list-panel">
+                        <div class="subsection-heading">
+                            <div><h3>Your categories</h3><p>Changes are reflected in transactions, filters, budgets and reports.</p></div>
+                            <span id="category-total-count" class="category-count-pill">0 categories</span>
+                        </div>
+                        <div id="category-list" class="category-list" aria-live="polite"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="savings-section app-panel" id="savings">
+                <div class="section-heading"><div><p class="section-kicker">SAVE WITH PURPOSE</p><h2>Savings goals</h2><p class="section-description">Turn your plans into milestones and track every contribution.</p></div><span class="panel-icon savings-panel-icon">◎</span></div>
+                <div class="savings-create-card">
+                    <div class="subsection-heading"><div><h3>Create a savings goal</h3><p>What are you saving towards?</p></div></div>
+                    <form id="savings-goal-form">
+                        <div class="form-group"><label for="savings-goal-name">Goal name</label><input type="text" id="savings-goal-name" placeholder="e.g. Buy a laptop" maxlength="60" required></div>
+                        <div class="form-group"><label for="savings-goal-target">Target amount (KSh)</label><input type="number" id="savings-goal-target" placeholder="e.g. 80,000" min="0.01" step="0.01" required></div>
+                        <div class="form-group"><label for="savings-goal-deadline">Target date (optional)</label><input type="date" id="savings-goal-deadline"></div>
+                        <button class="btn btn-primary" type="submit">＋ Create savings goal</button>
+                    </form>
+                </div>
+                <div class="savings-summary">
+                    <div class="savings-stat-card"><span class="mini-label">TOTAL SAVED</span><h3 id="savings-total-saved">KSh 0.00</h3></div>
+                    <div class="savings-stat-card"><span class="mini-label">TOTAL TARGETS</span><h3 id="savings-total-target">KSh 0.00</h3></div>
+                    <div class="savings-stat-card"><span class="mini-label">ACTIVE GOALS</span><h3 id="savings-active-count">0</h3></div>
+                    <div class="savings-stat-card"><span class="mini-label">COMPLETED GOALS</span><h3 id="savings-completed-count">0</h3></div>
+                </div>
+                <div class="savings-goals-container"><div class="subsection-heading"><div><h3>Your savings goals</h3><p>Keep an eye on your progress</p></div></div><div id="savings-goals-list"></div></div>
+            </section>
+
+            <section class="transactions-area" id="transactions">
+                <div class="section-heading transaction-title-row">
+                    <div>
+                        <p class="section-kicker">ACCOUNT ACTIVITY</p>
+                        <h2>Transactions</h2>
+                        <p class="section-description">Search, review and manage your financial activity.</p>
+                    </div>
+                </div>
+
+                <section class="controls-section">
+                    <div class="controls">
+                        <div class="form-group">
+                            <label for="search-expense">Search</label>
+                            <input type="text" id="search-expense" placeholder="Search transactions...">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filter-type">Transaction type</label>
+                            <select id="filter-type">
+                                <option value="All">All transactions</option>
+                                <option value="income">Income</option>
+                                <option value="expense">Expenses</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filter-category">Category</label>
+                            <select id="filter-category">
+                                <option value="All">All categories</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sort-expenses">Sort by</label>
+                            <select id="sort-expenses">
+                                <option value="newest">Newest first</option>
+                                <option value="oldest">Oldest first</option>
+                                <option value="highest">Highest amount</option>
+                                <option value="lowest">Lowest amount</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="transaction-date-filters">
+                        <div class="form-group">
+                            <label for="filter-start-date">From date</label>
+                            <input type="date" id="filter-start-date">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filter-end-date">To date</label>
+                            <input type="date" id="filter-end-date">
+                        </div>
+
+                        <button type="button" id="clear-filters" class="btn btn-outline">
+                            Clear filters
+                        </button>
+                    </div>
+
+                    <div class="transaction-export-row">
+                        <div class="transaction-export-copy">
+                            <strong>Export filtered transactions</strong>
+                            <span>Download the matching records as a CSV file for Excel or Google Sheets.</span>
+                        </div>
+                        <button type="button" id="export-transactions" class="btn btn-primary">
+                            <span aria-hidden="true">⇩</span> Download CSV
+                        </button>
+                    </div>
+                    <p id="csv-export-status" class="csv-export-status" role="status" aria-live="polite"></p>
+
+                    <div class="transaction-import-panel" aria-labelledby="csv-import-title">
+                        <div class="transaction-import-heading">
+                            <div class="transaction-export-copy">
+                                <strong id="csv-import-title">Import transactions from CSV</strong>
+                                <span>Preview a CSV file before importing. Existing transactions will be kept.</span>
+                            </div>
+                            <span class="csv-import-badge">Manual import</span>
+                        </div>
+
+                        <div class="csv-import-controls">
+                            <div class="form-group">
+                                <label for="csv-import-file">Choose CSV file</label>
+                                <input type="file" id="csv-import-file" accept=".csv,text/csv">
+                            </div>
+                            <button type="button" id="preview-csv-import" class="btn btn-outline" disabled>Preview CSV</button>
+                        </div>
+
+                        <p id="csv-import-status" class="csv-import-status" role="status" aria-live="polite"></p>
+
+                        <div id="csv-import-preview" class="csv-import-preview" hidden>
+                            <div id="csv-import-summary" class="csv-import-summary"></div>
+                            <div class="csv-import-table-wrap">
+                                <table class="csv-import-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Import</th>
+                                            <th scope="col">CSV row</th>
+                                            <th scope="col">Date</th>
+                                            <th scope="col">Type</th>
+                                            <th scope="col">Description</th>
+                                            <th scope="col">Category</th>
+                                            <th scope="col">Amount</th>
+                                            <th scope="col">Check</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="csv-import-preview-body"></tbody>
+                                </table>
+                            </div>
+                            <div class="csv-import-footer">
+                                <div class="csv-import-selection-actions">
+                                    <span id="csv-import-selected-count">0 selected</span>
+                                    <button type="button" id="csv-import-select-valid" class="btn btn-outline">Select non-duplicates</button>
+                                    <button type="button" id="csv-import-clear-selection" class="btn btn-outline">Clear selection</button>
+                                </div>
+                                <button type="button" id="commit-csv-import" class="btn btn-primary" disabled>Import selected transactions</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="date-filter-message" class="date-filter-message" role="status" aria-live="polite"></p>
+
+                    <div class="filtered-transaction-summary" aria-live="polite">
+                        <div class="filtered-summary-card">
+                            <span>FILTERED INCOME</span>
+                            <strong id="filtered-income">KSh 0.00</strong>
+                        </div>
+
+                        <div class="filtered-summary-card">
+                            <span>FILTERED EXPENSES</span>
+                            <strong id="filtered-expenses">KSh 0.00</strong>
+                        </div>
+
+                        <div class="filtered-summary-card">
+                            <span>MATCHING TRANSACTIONS</span>
+                            <strong id="filtered-count">0</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="expenses-section">
+                    <div class="subsection-heading">
+                        <div>
+                            <h3>All transactions</h3>
+                            <p>Your income and expenses in one place</p>
+                        </div>
+                    </div>
+                    <div id="expense-list"></div>
+                </section>
+            </section>
+
+            <section class="backup-section app-panel" id="backup">
+                <div class="section-heading"><div><p class="section-kicker">KEEP YOUR RECORDS SAFE</p><h2>Data backup &amp; restore</h2><p class="section-description">Download a copy of your financial data or restore it from a previous backup.</p></div><span class="panel-icon">⇩</span></div>
+                <div class="backup-actions">
+                    <div class="backup-action-card"><div class="form-card-icon blue-icon">⇩</div><h3>Download backup</h3><p>Save your transactions, budgets, savings goals and custom categories into one JSON file.</p><button type="button" id="export-backup" class="btn btn-primary">Download backup</button></div>
+                    <div class="backup-action-card"><div class="form-card-icon purple-icon">↥</div><h3>Restore backup</h3><p>Select a previously downloaded Expense Tracker backup file.</p><div class="form-group"><label for="backup-file">Choose backup file</label><input type="file" id="backup-file" accept=".json,application/json"></div><button type="button" id="restore-backup" class="btn btn-secondary" disabled>Restore backup</button></div>
+                </div>
+                <p class="backup-warning">Restoring a backup replaces the data currently saved in this browser. Download a backup of your current records first if you want to keep them.</p>
+                <p id="backup-status" class="backup-status" role="status" aria-live="polite"></p>
+            </section>
+
+            <footer class="app-footer"><span>Ledgerly · Personal finance dashboard</span><span>Made for clearer money decisions.</span></footer>
+        </main>
     </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/database/data-service.js"></script>
+<script src="js/migration/migration-preview.js"></script>
+<script src="js/migration/migration-service.js"></script>
+<script src="js/workspace-service.js"></script>
+<script src="js/database/cloud-data-service.js"></script>
+<script src="js/database/cloud-sync-service.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/receipt-storage.js"></script>
+<script src="js/migration/migration-executor.js"></script>
+<script src="js/app-bootstrap.js"></script>
 
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
-<script src="js/app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(function (registration) {
+                console.log(
+                    "Ledgerly Service Worker registered:",
+                    registration.scope
+                );
+            })
+            .catch(function (error) {
+                console.error(
+                    "Ledgerly Service Worker registration failed:",
+                    error
+                );
+            });
+    });
+}
+</script>
 
 </body>
-
 </html>
