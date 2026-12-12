@@ -73,6 +73,39 @@ document.addEventListener("DOMContentLoaded", async function () {
         return;
     }
 
+    // Password visibility toggles.
+    document.querySelectorAll(".password-toggle").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const targetId = button.dataset.target;
+            const passwordInput = document.getElementById(targetId);
+
+            if (!passwordInput) return;
+
+            const showingPassword = passwordInput.type === "text";
+
+            passwordInput.type = showingPassword ? "password" : "text";
+
+            button.setAttribute("aria-pressed", String(!showingPassword));
+            button.setAttribute(
+                "aria-label",
+                showingPassword ? "Show password" : "Hide password"
+            );
+            button.title = showingPassword ? "Show password" : "Hide password";
+
+            // Change the eye icon to match the current state.
+            button.innerHTML = showingPassword
+                ? `<svg viewBox="0 0 24 24" aria-hidden="true">
+                       <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                       <circle cx="12" cy="12" r="3"/>
+                   </svg>`
+                : `<svg viewBox="0 0 24 24" aria-hidden="true">
+                       <path d="M3 3l18 18"/>
+                       <path d="M10.6 6.2A10.9 10.9 0 0 1 12 6c6.5 0 10 6 10 6a16.5 16.5 0 0 1-3.1 3.8"/>
+                       <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 6 10 6c1.1 0 2.1-.2 3-.5"/>
+                   </svg>`;
+        });
+    });
+
     // Create the sign-out button.
     const signOutButton = document.createElement("button");
     signOutButton.type = "button";
@@ -218,6 +251,19 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         signInForm.reset();
         signUpForm.reset();
+
+        // Return both password fields to hidden mode.
+        document.querySelectorAll(".password-toggle").forEach(function (button) {
+            const passwordInput = document.getElementById(button.dataset.target);
+
+            if (passwordInput) {
+                passwordInput.type = "password";
+            }
+
+            button.setAttribute("aria-pressed", "false");
+            button.setAttribute("aria-label", "Show password");
+            button.title = "Show password";
+        });
 
         showAuthenticationForms();
         showStatus("You have signed out successfully.");

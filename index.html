@@ -24,7 +24,19 @@
             <input id="auth-login-email" type="email" required>
 
             <label for="auth-login-password">Password</label>
-            <input id="auth-login-password" type="password" required>
+            <div class="password-field">
+                <input id="auth-login-password" type="password" required>
+                <button type="button"
+                        class="password-toggle"
+                        data-target="auth-login-password"
+                        aria-label="Show password"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
+            </div>
 
             <button type="submit">Sign in</button>
         </form>
@@ -37,10 +49,24 @@
             <input id="auth-signup-email" type="email" required>
 
             <label for="auth-signup-password">Password</label>
-            <input id="auth-signup-password"
-                   type="password"
-                   minlength="8"
-                   required>
+            
+<div class="password-field">
+    <input id="auth-signup-password"
+           type="password"
+           minlength="8"
+           required>
+    <button type="button"
+            class="password-toggle"
+            data-target="auth-signup-password"
+            aria-label="Show password"
+            aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+    </button>
+</div>
+
 
             <button type="submit">Create account</button>
         </form>
