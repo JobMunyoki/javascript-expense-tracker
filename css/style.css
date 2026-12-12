@@ -3760,3 +3760,139 @@ button:disabled {
   stroke-linejoin: round;
   pointer-events: none;
 }
+
+/* Fix password visibility button inside authentication forms */
+.auth-card .password-field {
+  position: relative;
+  width: 100%;
+}
+
+.auth-card .password-field input {
+  padding-right: 48px;
+}
+
+.auth-card .password-field .password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  left: auto;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #7b879a;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.auth-card .password-field .password-toggle:hover {
+  background: #edf2ff;
+  color: #4169e1;
+}
+
+/* ========================================
+   LEDGERLY AUTH SCREEN AND PASSWORD FIX
+======================================== */
+
+/* Allow the complete authentication screen to scroll */
+#auth-screen:not([hidden]) {
+  position: fixed !important;
+  inset: 0 !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  align-items: flex-start;
+}
+
+/* Keep the authentication card from shrinking */
+#auth-screen .auth-card {
+  flex: 0 0 auto;
+  margin: 0 auto 30px;
+}
+
+/* Password field positioning */
+.auth-card .password-field {
+  position: relative;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.auth-card .password-field input {
+  width: 100%;
+  padding-right: 48px;
+}
+
+/* Eye button */
+.auth-card .password-field .password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  left: auto;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #7b879a;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.auth-card .password-field .password-toggle:hover {
+  background: #edf2ff;
+  color: #4169e1;
+}
+
+.auth-card .password-field .password-toggle:active {
+  transform: translateY(-50%);
+}
+
+.auth-card .password-field .password-toggle svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* Restore scrolling on the authentication screen */
+#auth-screen:not([hidden]) {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100%;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  align-items: flex-start;
+}
+
+#auth-screen .auth-card {
+  flex: 0 0 auto;
+  margin: 0 auto 30px;
+}
