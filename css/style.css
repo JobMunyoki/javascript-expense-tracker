@@ -3559,13 +3559,15 @@ button:disabled {
 }
 
 .auth-screen {
+  height: 100vh;
   min-height: 100vh;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   padding: 30px 16px;
   background: #f4f7fc;
   box-sizing: border-box;
+  overflow-y: auto;
 }
 
 .auth-card {
