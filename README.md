@@ -1,118 +1,206 @@
-# 💰 Expense Tracker
+# Ledgerly – Personal Finance Management
 
-A responsive expense tracking web application built with HTML, CSS, and vanilla JavaScript.
+**Take control of your money. Make better financial decisions.**
 
-## 🚀 Live Demo
+Ledgerly is a personal finance management web application designed to help users record transactions, monitor income and expenses, manage budgets, track savings goals and understand their financial activity through an organised dashboard.
 
-Coming soon.
+Built with HTML, CSS and vanilla JavaScript, Ledgerly integrates Supabase for cloud data management and authentication, with browser storage technologies supporting local data handling and receipt management.
 
-## 📌 About the Project
+---
 
-Expense Tracker allows users to record and manage their daily expenses directly in the browser.
+## Project Overview
 
-Users can add, edit, delete, search, filter, and sort expenses. Expense data is stored in the browser using Local Storage, so the data remains available after refreshing the page.
+Managing personal finances requires more than simply recording expenses. Users need a clear understanding of their cash flow, spending habits, budgets and financial goals.
 
-## ✨ Features
+Ledgerly brings these activities together in one application, providing tools to record financial transactions, monitor spending patterns, manage monthly budgets and track progress towards savings goals.
 
-- Add expenses
-- Edit existing expenses
-- Delete expenses
-- Search expenses by description
-- Filter expenses by category
-- Sort expenses by:
-  - Newest
-  - Oldest
-  - Highest amount
-  - Lowest amount
-- Calculate total expenses
-- Display number of expenses
-- Form validation
-- Persistent data using Local Storage
-- Responsive design for mobile devices
+The project demonstrates practical application development, frontend engineering, database integration, authentication, data management and application security.
 
-## 🛠️ Technologies Used
+## Features
 
-- HTML5
-- CSS3
-- JavaScript (ES6+)
-- Browser Local Storage
+### Financial Management
+- Record income and expenses.
+- Edit and delete transactions.
+- Organise transactions by category.
+- Search and filter financial records.
+- View transaction history.
+- Track available account balance.
 
-## 🧠 JavaScript Concepts Demonstrated
+### Dashboard and Analytics
+- Financial overview dashboard.
+- Income and expense summaries.
+- Spending analytics and visualisations.
+- Monthly spending comparisons.
+- Yearly financial reports.
+- Transaction calendar.
 
-This project demonstrates practical JavaScript skills including:
+### Budget Management
+- Create and manage monthly budgets.
+- Set category-specific spending limits.
+- Monitor budget utilisation.
+- Receive budget alerts.
 
-- DOM manipulation
-- Event listeners
-- Functions
-- Arrays and objects
-- Array methods
-- `filter()`
-- `find()`
-- `reduce()`
-- `sort()`
-- Template literals
-- Form handling
-- Form validation
-- Conditional logic
-- Local Storage
-- JSON parsing and stringifying
-- CRUD operations
+### Savings Goals
+- Create and manage savings goals.
+- Set target amounts and deadlines.
+- Record savings contributions.
+- Monitor savings progress.
 
-## 📂 Project Structure
+### Additional Tools
+- Financial reconciliation.
+- Data backup and restoration.
+- Receipt attachments and storage.
+- Application settings and security management.
+- Cloud data synchronisation.
 
-```text
-expense-tracker/
-│
-├── index.html
-├── style.css
-├── script.js
-└── README.md
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive interface |
+| JavaScript | Application logic and interactions |
+| Supabase | Backend services and authentication |
+| PostgreSQL | Relational database |
+| IndexedDB | Local receipt storage |
+| LocalStorage | Workspace-scoped browser data |
+| Git & GitHub | Version control and source management |
+
+## Architecture
+
+Ledgerly uses a modular JavaScript architecture that separates application functionality into different services.
+
+Major components include:
+
+- **Application Bootstrap:** Coordinates application initialisation and dashboard activation.
+- **Data Store:** Provides workspace-specific browser storage.
+- **Workspace Service:** Manages workspace identity and selection.
+- **Cloud Data Service:** Retrieves financial records from Supabase.
+- **Cloud Sync Service:** Synchronises local changes with the cloud.
+- **Receipt Storage:** Manages receipt attachments.
+- **Authentication:** Handles user authentication and session management.
+
+This structure makes the application easier to maintain and extend.
+
+## Security and Data Management
+
+Security and data integrity are important parts of Ledgerly's architecture.
+
+The application incorporates:
+
+- Supabase authentication.
+- PostgreSQL Row Level Security (RLS).
+- Workspace-based data separation.
+- Role-based access policies.
+- Authenticated cloud data operations.
+- Private receipt storage.
+- Browser-side data isolation.
+- Backup and restoration functionality.
+
+The frontend uses a Supabase publishable key. Sensitive service-role credentials must never be exposed in client-side code.
+
+## Getting Started
+
+### Prerequisites
+
+To run the complete application, you need:
+
+- A modern web browser.
+- Git.
+- Visual Studio Code or another code editor.
+- A local development server.
+- A Supabase account and project.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/JobMunyoki/javascript-expense-tracker.git
 ```
 
-▶️ How to Run
-Clone the repository.
-Open the project in VS Code.
-Open index.html using Live Server.
-💾 Data Storage
+### 2. Open the Project
 
-Expenses are stored in the browser using localStorage.
+```bash
+cd javascript-expense-tracker
+```
 
-This means expenses remain available when the page is refreshed on the same browser.
+### 3. Configure Supabase
 
-🔮 Version 2
+Create or use a Supabase project.
 
-Version 2 will introduce additional functionality and will be developed collaboratively with Job Munyoki.
+Configure the application using your Supabase project URL and publishable key in the appropriate configuration file.
 
-👨‍💻 Author
+Ensure the required database tables, Row Level Security policies, database functions and receipt storage configuration are set up.
 
-Scotlan Bettes
+Never commit private credentials or service-role keys to GitHub.
 
-LEDGERLY — TRANSACTION FILTER UPDATE
+### 4. Run Locally
 
-Files:
+Open the project in Visual Studio Code and launch it using a local development server, such as the Live Server extension.
 
-- index.html
-- css/style.css
-- js/app.js
+Open the provided local URL in your browser.
 
-Installation:
+### 5. Authenticate
 
-1. Make a backup of your current project folder.
-2. In your existing expense-tracker project, replace index.html.
-3. Replace css/style.css.
-4. Replace js/app.js.
-5. Keep the same folder structure.
-6. Refresh the browser with Ctrl + Shift + R.
+Sign in using a configured application account to access the authenticated financial management features.
 
-New transaction features:
+*Note: A fresh Supabase project requires the appropriate database and security configuration before the complete application can operate.*
 
-- Filter transactions by From date and To date.
-- Keep using the existing search, type, category, and sorting controls.
-- See filtered income, filtered expenses, and matching transaction count.
-- Clear all transaction filters with one button.
-- A warning appears if the From date is later than the To date.
+## Project Structure
 
-Your existing localStorage keys and data structures are preserved:
-transactions, budgets, savingsGoals.
+```text
+javascript-expense-tracker/
+│
+├── css/
+│
+├── icons/
+│
+├── js/
+│   ├── database/
+│   ├── migration/
+│   ├── app.js
+│   ├── app-bootstrap.js
+│   ├── auth.js
+│   ├── receipt-storage.js
+│   ├── ledgerly-enhancements.js
+│   └── supabase-config.js
+│
+├── index.html
+├── manifest.json
+├── service-worker.js
+├── README.md
+└── V2_PLAN.md
+```
 
-Before replacing files, use the app's Backup & Restore section to download a JSON backup.
+## Development Status
+
+Ledgerly V2 is an actively developed portfolio project.
+
+The current version demonstrates financial record management, budgeting, savings tracking, reporting, cloud integration, authentication and data management.
+
+Future improvements will focus on expanding functionality, improving the user experience and strengthening the application's capabilities.
+
+## What I Learned
+
+Developing Ledgerly has provided practical experience in:
+
+- Building a complete web application using vanilla JavaScript.
+- Designing modular application architecture.
+- Working with relational databases and Supabase.
+- Implementing authentication and Row Level Security.
+- Managing browser storage and application state.
+- Implementing cloud synchronisation.
+- Handling file attachments and receipt storage.
+- Using Git and GitHub for version control.
+- Debugging and testing application functionality.
+
+## Author
+
+**Job Munyoki**
+
+Software Development | IT & ICT
+
+GitHub: [@JobMunyoki](https://github.com/JobMunyoki)
+
+---
+
+*Ledgerly – Making personal finance management clearer and more organised.*
