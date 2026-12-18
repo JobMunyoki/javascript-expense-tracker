@@ -19,6 +19,12 @@ document.addEventListener("DOMContentLoaded", async function () {
     const signInForm = document.getElementById("auth-signin-form");
     const signUpForm = document.getElementById("auth-signup-form");
 
+    const loginView = document.getElementById("auth-login-view");
+    const signupView = document.getElementById("auth-signup-view");
+
+    const showSignupButton = document.getElementById("auth-show-signup");
+    const showSigninButton = document.getElementById("auth-show-signin");
+
     const authCard = document.querySelector(".auth-card");
     const appShell = document.querySelector(".app-shell");
 
@@ -68,9 +74,40 @@ document.addEventListener("DOMContentLoaded", async function () {
         return;
     }
 
-    if (!signInForm || !signUpForm || !authCard) {
+    if (
+        !signInForm ||
+        !signUpForm ||
+        !loginView ||
+        !signupView ||
+        !authCard
+    ) {
         showStatus("The Ledgerly authentication form could not be found.");
         return;
+    }
+
+    // Switch between sign-in and registration views.
+    function showLoginView() {
+        loginView.hidden = false;
+        signupView.hidden = true;
+        authCard.classList.remove("authenticated");
+        showStatus("");
+        showAuthenticationScreen();
+    }
+
+    function showSignupView() {
+        loginView.hidden = true;
+        signupView.hidden = false;
+        authCard.classList.remove("authenticated");
+        showStatus("");
+        showAuthenticationScreen();
+    }
+
+    if (showSignupButton) {
+        showSignupButton.addEventListener("click", showSignupView);
+    }
+
+    if (showSigninButton) {
+        showSigninButton.addEventListener("click", showLoginView);
     }
 
     // Password visibility toggles.
@@ -122,8 +159,8 @@ document.addEventListener("DOMContentLoaded", async function () {
             ". Preparing your secure Ledgerly workspace..."
         );
 
-        signInForm.hidden = true;
-        signUpForm.hidden = true;
+        loginView.hidden = true;
+        signupView.hidden = true;
         signOutButton.hidden = false;
 
         showAuthenticationScreen();
@@ -141,11 +178,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     function showAuthenticationForms() {
         authCard.classList.remove("authenticated");
 
-        signInForm.hidden = false;
-        signUpForm.hidden = false;
         signOutButton.hidden = true;
 
-        showAuthenticationScreen();
+        // Always return to the clean sign-in screen.
+        showLoginView();
     }
 
     // Hide the authentication panel only after bootstrap confirms

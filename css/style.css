@@ -3550,53 +3550,100 @@ button:disabled {
   }
 }
 
-/* =====================================
+/* ========================================
    LEDGERLY SUPABASE AUTHENTICATION
-===================================== */
+======================================== */
 
 #auth-screen[hidden] {
   display: none !important;
 }
 
-.auth-screen {
-  height: 100vh;
-  min-height: 100vh;
-  display: flex;
+#auth-screen:not([hidden]) {
+  display: flex !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999999 !important;
+  width: 100%;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
   align-items: flex-start;
   justify-content: center;
-  padding: 30px 16px;
-  background: #f4f7fc;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 40px 16px;
+  background: #f8fafc;
   box-sizing: border-box;
-  overflow-y: auto;
+}
+
+.app-shell[hidden] {
+  display: none !important;
 }
 
 .auth-card {
   width: 100%;
-  max-width: 440px;
-  padding: 35px;
+  max-width: 420px;
+  flex: 0 0 auto;
+  margin: auto;
+  padding: 38px;
+  border: 1px solid #edf0f5;
+  border-radius: 16px;
   background: #ffffff;
-  border-radius: 18px;
-  box-shadow: 0 12px 40px rgba(31, 45, 61, 0.1);
+  box-shadow: 0 12px 40px rgba(31, 45, 61, 0.07);
   box-sizing: border-box;
 }
 
-.auth-card h1 {
-  color: #4169e1;
-  font-size: 30px;
+.auth-header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.auth-header h1 {
   margin: 0 0 8px;
+  color: #172238;
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
   text-align: center;
 }
 
-.auth-card > p {
+.auth-header p {
+  margin: 0;
+  color: #8490a3;
+  font-size: 13px;
+}
+
+#auth-status {
+  min-height: 0;
+  margin: 0 0 15px;
   color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
   text-align: center;
-  margin-bottom: 25px;
+  overflow-wrap: anywhere;
 }
 
-.auth-card h2 {
-  color: #263248;
-  font-size: 19px;
-  margin: 22px 0 15px;
+#auth-status:empty {
+  display: none;
+}
+
+.auth-view[hidden] {
+  display: none !important;
+}
+
+.auth-view h2 {
+  margin: 0 0 7px;
+  color: #172238;
+  font-size: 21px;
+  text-align: left;
+}
+
+.auth-subtitle {
+  margin: 0 0 22px;
+  color: #8490a3;
+  font-size: 13px;
 }
 
 .auth-card form {
@@ -3606,168 +3653,92 @@ button:disabled {
 }
 
 .auth-card label {
-  color: #334155;
-  font-size: 14px;
-  font-weight: 600;
+  display: block;
+  margin: 5px 0 0;
+  color: #34425b;
+  font-size: 12px;
+  font-weight: 650;
 }
 
 .auth-card input {
   width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #d7deea;
-  border-radius: 9px;
-  font-size: 15px;
+  min-height: 47px;
+  padding: 12px 13px;
+  border: 1px solid #dfe4ed;
+  border-radius: 8px;
+  outline: none;
+  color: #27354c;
+  background: #ffffff;
+  font-size: 13px;
   box-sizing: border-box;
 }
 
+.auth-card input::placeholder {
+  color: #aab3c1;
+}
+
 .auth-card input:focus {
-  outline: none;
   border-color: #4169e1;
-  box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.12);
+  box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.1);
 }
 
-.auth-card button {
-  padding: 13px;
-  margin-top: 8px;
+.auth-card .auth-submit {
+  width: 100%;
+  min-height: 47px;
+  margin: 12px 0 0;
+  padding: 12px 16px;
   border: none;
-  border-radius: 9px;
-  background: #4169e1;
+  border-radius: 8px;
   color: #ffffff;
-  font-size: 15px;
-  font-weight: 600;
+  background: #4169e1;
+  box-shadow: 0 5px 12px rgba(65, 105, 225, 0.16);
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
 }
 
-.auth-card button:hover {
-  background: #3154c5;
+.auth-card .auth-submit:hover {
+  background: #3154c8;
 }
 
-#auth-status {
-  min-height: 20px;
-  font-size: 14px;
-  overflow-wrap: anywhere;
+.auth-switch {
+  margin: 24px 0 0;
+  color: #8490a3;
+  font-size: 12px;
+  text-align: center;
 }
 
-.auth-card hr {
-  border: none;
-  border-top: 1px solid #e5eaf2;
-  margin: 25px 0;
-}
-
-@media (max-width: 480px) {
-  .auth-card {
-    padding: 25px 20px;
-  }
-}
-
-/* Ensure the dashboard stays hidden during authentication */
-.app-shell[hidden] {
-  display: none !important;
-}
-
-/* Keep the authentication screen above existing overlays */
-#auth-screen:not([hidden]) {
-  display: flex !important;
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 999999 !important;
-}
-
-/* Hide authentication forms after successful sign-in */
-.auth-card form[hidden] {
-  display: none !important;
-}
-
-/* Clean authenticated screen */
-.auth-card.authenticated h2,
-.auth-card.authenticated hr {
-  display: none !important;
-}
-
-/* ========================================
-   LEDGERLY AUTHENTICATION - PASSWORD FIELDS
-======================================== */
-
-.password-field {
-  position: relative;
-  width: 100%;
-  margin-bottom: 16px;
-}
-
-.password-field input {
-  width: 100%;
-  min-height: 46px;
-  padding: 11px 48px 11px 13px;
-  border: 1px solid #dfe4ed;
-  border-radius: 9px;
-  background: #ffffff;
-  color: #27354c;
-  font-size: 13px;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.password-field input:focus {
-  outline: none;
-  border-color: #4169e1;
-  box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.12);
-}
-
-.password-toggle {
-  position: absolute;
-  top: 50%;
-  right: 7px;
-  transform: translateY(-50%);
-  width: 36px;
-  height: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.auth-card .auth-switch button {
+  display: inline;
+  width: auto;
+  min-height: 0;
+  margin: 0;
   padding: 0;
   border: none;
-  border-radius: 7px;
-  background: transparent;
-  color: #7b879a;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-
-.password-toggle:hover {
-  background: #edf2ff;
   color: #4169e1;
-  opacity: 1;
+  background: transparent;
+  box-shadow: none;
+  font-size: inherit;
+  font-weight: 750;
+  cursor: pointer;
 }
 
-.password-toggle:active {
-  transform: translateY(-50%);
+.auth-card .auth-switch button:hover {
+  color: #3154c8;
+  background: transparent;
+  text-decoration: underline;
 }
 
-.password-toggle:focus-visible {
-  outline: 2px solid #4169e1;
-  outline-offset: 2px;
-}
+/* Password field and visibility button */
 
-.password-toggle svg {
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  pointer-events: none;
-}
-
-/* Fix password visibility button inside authentication forms */
 .auth-card .password-field {
   position: relative;
   width: 100%;
+  margin-bottom: 8px;
 }
 
 .auth-card .password-field input {
+  width: 100%;
   padding-right: 48px;
 }
 
@@ -3780,90 +3751,31 @@ button:disabled {
   width: 36px;
   height: 36px;
   min-height: 36px;
-  margin: 0;
-  padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: none;
-  border-radius: 7px;
-  background: transparent;
-  color: #7b879a;
-  font-size: 14px;
-  box-shadow: none;
-}
-
-.auth-card .password-field .password-toggle:hover {
-  background: #edf2ff;
-  color: #4169e1;
-}
-
-/* ========================================
-   LEDGERLY AUTH SCREEN AND PASSWORD FIX
-======================================== */
-
-/* Allow the complete authentication screen to scroll */
-#auth-screen:not([hidden]) {
-  position: fixed !important;
-  inset: 0 !important;
-  height: 100vh !important;
-  height: 100dvh !important;
-  min-height: 0 !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
-  align-items: flex-start;
-}
-
-/* Keep the authentication card from shrinking */
-#auth-screen .auth-card {
-  flex: 0 0 auto;
-  margin: 0 auto 30px;
-}
-
-/* Password field positioning */
-.auth-card .password-field {
-  position: relative;
-  width: 100%;
-  margin-bottom: 16px;
-}
-
-.auth-card .password-field input {
-  width: 100%;
-  padding-right: 48px;
-}
-
-/* Eye button */
-.auth-card .password-field .password-toggle {
-  position: absolute;
-  top: 50%;
-  right: 7px;
-  left: auto;
-  transform: translateY(-50%);
-  width: 36px;
-  height: 36px;
-  min-height: 36px;
   margin: 0;
   padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   border: none;
   border-radius: 7px;
-  background: transparent;
   color: #7b879a;
-  font-size: 14px;
+  background: transparent;
   box-shadow: none;
+  cursor: pointer;
 }
 
 .auth-card .password-field .password-toggle:hover {
-  background: #edf2ff;
   color: #4169e1;
+  background: #edf2ff;
 }
 
 .auth-card .password-field .password-toggle:active {
   transform: translateY(-50%);
+}
+
+.auth-card .password-field .password-toggle:focus-visible {
+  outline: 2px solid #4169e1;
+  outline-offset: 2px;
 }
 
 .auth-card .password-field .password-toggle svg {
@@ -3877,22 +3789,49 @@ button:disabled {
   pointer-events: none;
 }
 
-/* Restore scrolling on the authentication screen */
-#auth-screen:not([hidden]) {
-  position: fixed !important;
-  inset: 0 !important;
-  width: 100%;
-  height: 100vh !important;
-  height: 100dvh !important;
-  min-height: 0 !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
-  align-items: flex-start;
+/* Authenticated state */
+
+.auth-card.authenticated .auth-header {
+  margin-bottom: 15px;
 }
 
-#auth-screen .auth-card {
-  flex: 0 0 auto;
-  margin: 0 auto 30px;
+.auth-card.authenticated > button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  background: #4169e1;
+  font-weight: 700;
+}
+
+/* Mobile layout and scrolling */
+
+@media (max-width: 480px) {
+  #auth-screen:not([hidden]) {
+    align-items: flex-start;
+    padding: 24px 15px;
+  }
+
+  .auth-card {
+    max-width: 100%;
+    margin: auto;
+    padding: 28px 22px;
+  }
+
+  .auth-header h1 {
+    font-size: 26px;
+  }
+}
+
+@media (max-height: 600px) {
+  #auth-screen:not([hidden]) {
+    align-items: flex-start;
+  }
+
+  .auth-card {
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
 }
